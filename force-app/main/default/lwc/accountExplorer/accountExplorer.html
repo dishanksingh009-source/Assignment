@@ -1,0 +1,39 @@
+<template>
+    <lightning-card title="Account Explorer" icon-name="standard:account">
+
+        <!-- Search Bar -->
+        <div class="slds-m-around_medium">
+            <lightning-input 
+                type="search" 
+                label="Search Accounts"
+                value={searchKey}
+                onchange={handleSearch}>
+            </lightning-input>
+        </div>
+
+        <!-- Account List -->
+        <template if:true={accounts}>
+            <lightning-datatable 
+                key-field="Id"
+                data={accounts}
+                columns={columns}
+                onrowaction={handleRowClick}>
+            </lightning-datatable>
+        </template>
+
+        <!-- Contact List -->
+        <template if:true={contacts}>
+            <div class="slds-m-top_large slds-m-horizontal_medium">
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                    Related Contacts
+                </h2>
+                <lightning-datatable 
+                    key-field="Id"
+                    data={contacts}
+                    columns={contactColumns}>
+                </lightning-datatable>
+            </div>
+        </template>
+
+    </lightning-card>
+</template>
